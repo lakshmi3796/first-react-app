@@ -66,7 +66,7 @@ const App = () => {
     axios
       .post("http://127.0.0.1:8008/notes/", data)
       .then((res) => {
-        setNotes([...notes, data]);
+        setNotes([...notes, res.data]);
         toast.success("A new note has been added");
         console.log(res.data);
       })
@@ -80,6 +80,8 @@ const App = () => {
     axios
       .put(`http://127.0.0.1:8008/notes/${slug}/`, data)
       .then((res) => {
+        const updatedNotes=notes.filter(note=> note.slug !==slug)
+        setNotes([...updatedNotes, res.data]);
         console.log(res.data);
         toast.success("Note updated succesfully");
       })
@@ -89,7 +91,10 @@ const App = () => {
 
   const deleteNote = (slug) => {
     axios
-      .delete(`http://127.0.0.1:8008/notes/${slug}`)
+      .delete(`http://127.0.0.1:8008/notes/${slug}`).then(res=>{
+        const updatedNotes=notes.filter(note=> note.slug !== slug)
+        setNotes(updatedNotes)
+      })
       .catch((err) => console.log(err.message));
   };
 

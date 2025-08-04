@@ -12,7 +12,7 @@ const Loader = ({loading}) => {
     <ClipLoader
         loading={loading}
         cssOverride={override}
-        size={350}
+        size={100}
         aria-label="Loading Spinner"
         data-testid="loader"
       />
